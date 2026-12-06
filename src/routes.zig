@@ -39,14 +39,14 @@ pub fn route(arena: std.mem.Allocator, method: std.http.Method, target: []const 
         }
 
         const name = try query_value(arena, query, "name") orelse "stranger";
-        return .{ .body = try allocprint(arena, "Hello, {s}!", .{name}) };
+        return .{ .body = try arena.print("Hello, {s}!", .{name}) };
     }
 
     if (std.mem.eql(u8, path, "/echo")) {
         if (method != .POST) {
             return .{ .status = .method_not_allowed, .body = "use POST here\n" };
         }
-        return .{ .body = try allocprint(arena, "You sent {d} bytes: {s}\n", .{ body.len, body }) };
+        return .{ .body = try arena.print("You sent {d} bytes: {s}\n", .{ body.len, body }) };
     }
-    return .{ .status = .not_found, .body = try allocprint(arena, "Nothing at {s}\n", .{path}) };
+    return .{ .status = .not_found, .body = try arena.print("Nothing at {s}\n", .{path}) };
 }
