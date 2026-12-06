@@ -31,6 +31,17 @@ zig build -Doptimize=ReleaseFast
 ./zig-out/bin/zig_bf
 ```
 
+## Download from releases page
+
+You get the compiled binary from the releases page. Follow this to make it executable
+
+```
+cd Downloads/
+chmod +x zhttps
+```
+
+Now follow the guide in `Usage` section
+
 ## Usage
 
 This is the workflow I recommend using!
@@ -58,7 +69,7 @@ curl -d "YOUR_NAME_HERE" http://127.0.0.1:8000/echo
 - Check the `/hello` route now!
 
 ```
-curl "http://127.0.0.1:8000/hello?name=Laksh"
+curl "http://127.0.0.1:8000/hello?name=YOUR_NAME_HERE"
 ```
 
 - Additionally you can check this [didnt have a reason to add this route anyway, it was just for testing]
@@ -66,17 +77,6 @@ curl "http://127.0.0.1:8000/hello?name=Laksh"
 ```
 curl -i http://127.0.0.1:8000/nope
 ```
-
-## Download from releases page
-
-You get the compiled binary from the releases page. Follow this to make it executable
-
-```
-cd Downloads/
-chmod +x zhttps
-```
-
-Now follow the guide in `Usage` section
 
 ### Expected results
 
