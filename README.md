@@ -1,4 +1,5 @@
 # zhttps
+
 <img width="1920" height="1200" alt="2026-12-06-194034_hyprshot" src="https://github.com/user-attachments/assets/d94f7397-5695-4da6-b9ac-0fc1f8128b2f" />
 A small plain http server written zig!
 
@@ -67,6 +68,15 @@ curl -i http://127.0.0.1:8000/nope
 ```
 
 ## Download from releases page
+
+You get the compiled binary from the releases page. Follow this to make it executable
+
+```
+cd Downloads/
+chmod +x zhttps
+```
+
+Now follow the guide in `Usage` section
 
 ### Expected results
 
