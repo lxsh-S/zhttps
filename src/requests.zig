@@ -19,4 +19,13 @@ pub fn serve_request(arena: std.mem.Allocator, request: *std.http.Server.Request
             else => return err,
         };
     }
+
+    const response = try routes.route(arena, method, target, body);
+
+    std.debug.print("{t} {s} -> {d}\n", .{ method, target, @backingInt(response.status) });
+
+    try request.respond(response.body, .{
+        .status = response.status,
+        .extra_headers = &.{.{ .name = "content-type", .value = "text/plain; charset=utf-8" }},
+    });
 }
